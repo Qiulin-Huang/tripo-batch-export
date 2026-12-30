@@ -24,7 +24,7 @@ The portable app includes its own Python runtime and Playwright driver. It requi
 
 - Choose the site that hosts your models, either [China](https://studio.tripo3d.com/workspace/generate) or [Global](https://studio.tripo3d.ai/workspace/generate). Complete authentication yourself. If prompted for verification, finish it in that window before scanning.
 - Click a row or press Space to toggle it. Shift-click selects a range. Ctrl+F focuses search. **Select visible** includes all matching rows, even those below the fold. Changing filters keeps previous selections. The app asks before exporting hidden selections.
-- Keep Studio on the workspace and let the app finish scrolling. Each export opens its own model tab and closes it afterward. Avoid operating that browser during the batch.
+- Keep Studio on the workspace and let the app finish scrolling. Each screen gets a short wait for thumbnail loading. Models without previews are still selectable by name. Each export opens its own model tab and closes it afterward. Avoid operating that browser during the batch.
 - **Stop** ends the local job. Already submitted server work may finish. Previously saved files remain. Re-scan and select the same items to resume at the file level. The **Failed** filter helps with retries.
 
 ## What is saved
@@ -61,7 +61,7 @@ If neither Edge nor Chrome is installed, run `python -m playwright install chrom
 
 ## Test and build
 
-The browser tests serve synthetic Studio pages locally. No credentials or real models are needed.
+The browser tests serve synthetic Studio pages locally. No credentials or real models are needed. We also verified a live scan, two sequential exports, name preservation and verified reuse in Edge on Windows x64 with the China site. The global site has only been tested with the offline fixture.
 
 ```sh
 python -m playwright install chromium

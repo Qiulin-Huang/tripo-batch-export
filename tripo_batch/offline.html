@@ -45,7 +45,8 @@ const thumb = 'data:image/svg+xml,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="64">' +
   '<rect width="120" height="64" fill="#d5e1e8"/><path d="M20 54L60 8L100 54Z" fill="#547195"/></svg>');
 function card(item) {
-  return `<a href="${item.href}"><div><img alt="${item.name}" src="${thumb}">
+  const source = flags.has('lazy-images') ? 'width="120" height="64" data-preview' : `src="${thumb}"`;
+  return `<a href="${item.href}"><div><img alt="${item.name}" ${source}>
     <p>12-28 14:35</p></div></a>`;
 }
 
@@ -73,6 +74,21 @@ function workspace() {
   const [mine, collected] = document.querySelectorAll('[role=tab]');
   const scroller = document.getElementById('scroller');
   const cards = document.getElementById('cards');
+  if (flags.has('lazy-images')) {
+    const lazy = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        lazy.unobserve(target);
+        setTimeout(() => { target.src = thumb; }, 480);
+      }
+    }, {root: scroller});
+    new MutationObserver(() => {
+      for (const image of cards.querySelectorAll('img[data-preview]')) {
+        image.removeAttribute('data-preview');
+        lazy.observe(image);
+      }
+    }).observe(cards, {childList:true});
+  }
   if (flags.has('hidden')) {
     const placeholder = document.createElement('div');
     placeholder.id = "reka-tabs-content-collected";
@@ -106,7 +122,10 @@ function workspace() {
   mine.onclick = () => { mark('mine'); setTab(true); };
   collected.onclick = () => { mark('collected'); setTab(false); };
   setTab(!flags.has('collected'));
+  const lateFirst = flags.has('return-preview') && cards.querySelector('img');
+  if (lateFirst) lateFirst.style.opacity = 0;
   scroller.onscroll = () => {
+    if (lateFirst && scroller.scrollTop > 100) lateFirst.style.opacity = 1;
     if (!more || scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 2) return;
     more = false;
     scroller.setAttribute('aria-busy', 'true');

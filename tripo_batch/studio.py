@@ -85,7 +85,13 @@ _READ_CARDS = """
   }
   scroller = scroller || panel;
   if (direction === 'start') scroller.scrollTop = 0;
-  if (direction === 'next') scroller.scrollTop += Math.max(90, scroller.clientHeight * .74);
+  if (typeof direction === 'number') scroller.scrollTop = direction;
+  if (direction === 'next') {
+    // Leave at least one whole row of overlap, even in a short browser window.
+    const height = scroller.clientHeight;
+    const row = imgs[0]?.getBoundingClientRect().height || 0;
+    scroller.scrollTop += Math.max(24, Math.min(height * .74, Math.max(height / 3, height - row - 8)));
+  }
   const r = scroller.getBoundingClientRect();
   const cards = [];
   for (const img of imgs) {
@@ -94,11 +100,12 @@ _READ_CARDS = """
     const x = box.x + box.width / 2, y = box.y + box.height / 2;
     if (box.width < 1 || box.height < 1) continue;
     const shown = x >= r.left && x < r.right && y >= r.top && y < r.bottom;
-    const rect = shown && img.complete && img.naturalWidth && link.contains(document.elementFromPoint(x,y))
+    const inside = shown && link.contains(document.elementFromPoint(x,y))
       && box.top >= Math.max(0, r.top)-1 && box.bottom <= Math.min(innerHeight, r.bottom)+1
-      && box.left >= 0 && box.right <= innerWidth
-      ? [box.left,box.top,box.right,box.bottom].map(Math.round) : null;
-    cards.push({href:link.getAttribute('href'), name:img.alt, rect});
+      && box.left >= 0 && box.right <= innerWidth;
+    const ready = img.complete && img.naturalWidth > 0 && Number(getComputedStyle(img).opacity) >= .95;
+    const rect = inside && ready ? [box.left,box.top,box.right,box.bottom].map(Math.round) : null;
+    cards.push({href:link.getAttribute('href'), name:img.alt, rect, loading:inside && !ready});
   }
   const busy = !!scope.querySelector('[aria-busy="true"],[role="progressbar"]');
   return {cards, busy, top:scroller.scrollTop, height:scroller.scrollHeight,
@@ -172,13 +179,27 @@ async def scan_cards(
     loop = asyncio.get_running_loop()
     stable_since = loop.time()
     last = None
-    move = "start"
+    move: str | int = "start"
+    preview_at: dict[str, int] = {}
+    returning: list[int] | None = None
     for _ in range(4000):
         if not page.url.startswith(SITES[site] + WORKSPACE) or (
             await mine.get_attribute("aria-selected", timeout=3000) != "true"
         ):
             raise signed_out()
         block = await panel.evaluate(_READ_CARDS, move, timeout=4000)
+        # The grid can mount new rows after scrolling and decode their images
+        # even later. Give visible rows time to paint before advancing. A broken
+        # or blocked thumbnail must never hold up the rest of the workspace.
+        if move != "stay":
+            until = loop.time() + 1.6
+            await asyncio.sleep(0.12)
+            while block:
+                block = await panel.evaluate(_READ_CARDS, "stay", timeout=4000)
+                if (not block or not any(c["loading"] for c in block["cards"])
+                        or loop.time() >= until):
+                    break
+                await asyncio.sleep(0.12)
         if block is None:
             raise changed()
         rows: dict[str, Asset] = {}
@@ -192,6 +213,8 @@ async def scan_cards(
                 raise changed()
             if not old:
                 rows[asset.id] = asset
+            if card["rect"] or card["loading"]:
+                preview_at[asset.id] = round(block["top"])
             if card["rect"] and (not old or not old.thumbnail):
                 boxes[asset.id] = card["rect"]
                 rows[asset.id] = asset
@@ -209,6 +232,11 @@ async def scan_cards(
             if seen.get(key) != item:
                 seen[key] = item
                 yield item
+        if returning is not None:
+            if not returning:
+                return
+            move = returning.pop()
+            continue
         marker = (block["height"], block["top"], len(seen))
         if marker != last:
             last, stable_since = marker, loop.time()
@@ -216,20 +244,25 @@ async def scan_cards(
             pass
         elif loop.time() - stable_since >= settle:
             if block["end"] and seen:
-                return
+                # Give slow images one bounded second chance on the way back.
+                # Return the original tab to its first row even for cached grids.
+                gaps = {y for key, y in preview_at.items() if y > 0 and not seen[key].thumbnail}
+                returning = [0, *sorted(gaps)[-5:]]
+                move = returning.pop()
+                continue
             raise changed()
         move = "stay" if block["end"] else "next"
-        await asyncio.sleep(0.38 if block["end"] else 0.16)
+        await asyncio.sleep(0.38 if block["end"] else 0.05)
     raise changed()
 
 
 async def _prepare_dialog(page: Page, site: str, asset: Asset, wait: float) -> Locator:
-    await page.goto(asset.url, wait_until="domcontentloaded", timeout=int(wait * 1000))
+    await page.goto(asset.url, wait_until="domcontentloaded", timeout=int(min(wait, 65) * 1000))
     opener = page.get_by_role("button", name=EXPORT).filter(visible=True)
     await _wait_visible(page, opener, wait)
     check_model(page, site, asset)
     dialog = page.get_by_role("dialog", name=EXPORT).filter(visible=True)
-    await opener.click(timeout=int(wait * 1000))
+    await opener.click(timeout=int(min(wait, 15) * 1000))
     await dialog.wait_for(state="visible", timeout=8000)
     return dialog
 
@@ -270,7 +303,7 @@ async def _validate_dialog(page: Page, site: str, asset: Asset, dialog: Locator)
 
 async def download_asset(
     context: BrowserContext, site: str, asset: Asset, target: Path, *,
-    wait: float = 65, download_wait: float = 180,
+    wait: float = 150, download_wait: float = 180,
     retry: Callable[[], None] | None = None,
 ) -> None:
     """One fresh tab and one download event per model. Never retry a submitted export."""

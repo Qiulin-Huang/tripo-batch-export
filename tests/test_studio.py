@@ -107,6 +107,19 @@ class StudioTests(unittest.IsolatedAsyncioTestCase):
         items = await self.scan()
         self.assertEqual([x.id[-1] for x in items], list("123456"))
 
+    async def test_previews_loaded_after_scrolling(self):
+        await self.mode("lazy-images")
+        items = await self.scan()
+        self.assertEqual(len(items), 6)
+        self.assertEqual([i.name for i in items if not i.thumbnail], [])
+
+    async def test_return_for_missing_first_preview(self):
+        await self.mode("return-preview")
+        items = await self.scan()
+        self.assertEqual(len(items), 6)
+        self.assertTrue(items[0].thumbnail)
+        self.assertEqual(await self.ctx.pages[0].locator("#scroller").evaluate("e => e.scrollTop"), 0)
+
     async def test_mismatched_name(self):
         await self.mode("wrong-title")
         with self.assertRaises(StudioError):
