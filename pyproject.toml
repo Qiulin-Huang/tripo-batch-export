@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tripo-batch-export"
+dynamic = ["version"]
+description = "A local desktop exporter that keeps your Tripo Studio model names."
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "Pillow>=10.4,<14",
+    "playwright>=1.51,<2",
+]
+
+[project.gui-scripts]
+tripo-batch-export = "tripo_batch.desktop:main"
+
+[project.urls]
+Source = "https://github.com/Qiulin-Huang/tripo-batch-export"
+
+[tool.setuptools]
+packages = ["tripo_batch"]
+
+[tool.setuptools.dynamic]
+version = {attr = "tripo_batch.__version__"}
+
+[tool.setuptools.package-data]
+tripo_batch = ["offline.html"]

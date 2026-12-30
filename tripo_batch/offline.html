@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Studio · Offline fixture</title>
+<link rel="icon" href="data:,">
+<style>
+  body { font: 15px system-ui; padding: 1rem; color: #21304a; }
+  button, input { padding: .5rem; margin: .25rem; }
+  [role=tabpanel] { width: 270px; float: left; margin-right: 2rem; }
+  [role=tab][aria-selected=true] { background: #cfe4ff; }
+  #scroller { height: 212px; border: 1px solid #96a5ba; }
+  #scroller a { display: block; padding: .5rem; }
+  #scroller p { margin: 0; }
+  [role=dialog] { position: fixed; inset: 5% auto auto 35%; padding: 1rem 2rem;
+                  background: #f4f7fc; box-shadow: 0 0 2rem #26395c35; }
+</style>
+<body>
+<script>
+// Set window.mockMode via add_init_script before navigation. Flags can be
+// space-separated or an array. All data, thumbnails and downloads are local.
+const flags = new Set(Array.isArray(window.mockMode)
+  ? window.mockMode : (window.mockMode || '').split(/\s+/));
+const t = (zh, en) => flags.has('english') ? en : zh;
+document.documentElement.lang = t('zh-CN', 'en');
+window.mockEvents = [];
+function mark(event) {
+  window.mockEvents.push(event);
+  console.log('mock:' + event);
+}
+
+function model(n, name, slug) {
+  const uuid = '00000000-0000-4000-8000-' + String(n).padStart(12, '0');
+  return {name, slug, uuid, href: '/workspace/generate/' + slug + '-' + uuid};
+}
+const models = window.mockModels = [
+  model(1, '007-纸风车', 'pinwheel'),
+  model(2, '008-木凳', 'stool'),
+  model(3, '009-瓷杯', 'cup'),
+  model(4, '010-折扇', 'fan'),
+  model(5, '011-纸船', 'boat'),
+  model(6, '012-台灯', 'lamp')
+];
+const selected = models.find(item => item.href === location.pathname);
+const thumb = 'data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="64">' +
+  '<rect width="120" height="64" fill="#d5e1e8"/><path d="M20 54L60 8L100 54Z" fill="#547195"/></svg>');
+function card(item) {
+  return `<a href="${item.href}"><div><img alt="${item.name}" src="${thumb}">
+    <p>12-28 14:35</p></div></a>`;
+}
+
+function workspace() {
+  document.body.innerHTML = `
+    <nav><a href="/workspace/generate">${t('工作区', 'Workspace')}</a></nav>
+    <div role="tabpanel" id="reka-tabs-v-1-0-12-content-assets">
+      <div role="tablist">
+        <button role="tab" id="reka-tabs-v-1-0-19-trigger-mine">${t('我的', 'Mine')}</button>
+        <button role="tab" id="reka-tabs-v-1-0-19-trigger-collected">${t('收藏', 'Collected')}</button>
+      </div>
+      <div id="scroller" style="overflow-y: auto"><div><div id="cards"></div></div></div>
+    </div>
+    <main>
+      <button id="generate">${t('生成模型', 'Generate Model')} 65</button>
+      <button id="share">${t('分享', 'Share')}</button>
+      <button id="send">${t('发送至', 'Send to')}</button>
+      ${selected ? `<button id="open">${t('导出', 'Export')}</button>` : ''}
+    </main>`;
+  for (const id of ['generate', 'share', 'send']) {
+    document.getElementById(id).onclick = () => mark(id);
+  }
+  if (selected) document.getElementById('open').onclick = showExport;
+
+  const [mine, collected] = document.querySelectorAll('[role=tab]');
+  const scroller = document.getElementById('scroller');
+  const cards = document.getElementById('cards');
+  if (flags.has('hidden')) {
+    const placeholder = document.createElement('div');
+    placeholder.id = "reka-tabs-content-collected";
+    placeholder.setAttribute('aria-hidden', 'true');
+    placeholder.innerHTML = card(model(45, 'Hidden', 'hidden'));
+    scroller.before(placeholder);
+  }
+  const external = model(97, '外站', 'external');
+  const decoys = `
+    <a href="${model(98, '', 'no-image').href}">${t('帮助', 'Help')}</a>
+    ${card({name: '导航', href: '/workspace/settings'})}
+    ${card({...external, href: 'https://example.invalid' + external.href})}`;
+  // A mistaken click must never result in an off-site request.
+  cards.onclick = event => {
+    const link = event.target.closest('a');
+    if (link && !models.some(item => item.href === link.getAttribute('href'))) {
+      event.preventDefault();
+      mark('decoy');
+    }
+  };
+  let pending, more;
+  function setTab(isMine) {
+    clearTimeout(pending);
+    mine.setAttribute('aria-selected', String(isMine));
+    collected.setAttribute('aria-selected', String(!isMine));
+    cards.innerHTML = isMine ? models.slice(0, 3).map(card).join('') + decoys
+                            : card(model(99, '收藏样品', 'collection'));
+    scroller.scrollTop = 0;
+    more = isMine;
+  }
+  mine.onclick = () => { mark('mine'); setTab(true); };
+  collected.onclick = () => { mark('collected'); setTab(false); };
+  setTab(!flags.has('collected'));
+  scroller.onscroll = () => {
+    if (!more || scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 2) return;
+    more = false;
+    scroller.setAttribute('aria-busy', 'true');
+    pending = setTimeout(() => {
+      cards.insertAdjacentHTML('beforeend', models.slice(3).map(card).join(''));
+      scroller.removeAttribute('aria-busy');
+      mark('load-more');
+    }, flags.has('slow') ? 1300 : 60);
+  };
+}
+
+function showExport() {
+  mark('open');
+  const label = t('导出', 'Export');
+  const name = flags.has('wrong-title') ? '999-其他模型' : selected.name;
+  const price = flags.has('paid') ? t('本次导出需消耗 10 积分', 'Export costs 10 credits') : '';
+  const dialog = document.createElement('div');
+  dialog.setAttribute('role', 'dialog');
+  dialog.setAttribute('aria-label', label);
+  dialog.innerHTML = `
+    <p>${label}</p>
+    <p>${t('文件名', 'File Name')}</p>
+    <input type="text" value="${name}">
+    <p>${t('格式', 'Format')}</p>
+    <button role="combobox" aria-expanded="false">${flags.has('fbx') ? 'FBX' : 'GLB'}</button>
+    <div role="listbox" hidden><button role="option">FBX</button><button role="option">GLB</button></div>
+    <input type="number" value="1" min="0" step="0.1">
+    <p>${price}</p>
+    <button id="confirm">${label}</button>`;
+  document.body.append(dialog);
+  if (flags.has('late-title') || flags.has('late-paid') || flags.has('late-format')) {
+    const submit = dialog.querySelector('#confirm');
+    submit.disabled = true;
+    setTimeout(() => {
+      if (flags.has('late-title')) dialog.querySelector('input').value = 'Changed';
+      if (flags.has('late-paid')) dialog.append('10 credits');
+      if (flags.has('late-format')) combo.textContent = 'FBX';
+      submit.disabled = false;
+    }, 350);
+  }
+  const combo = dialog.querySelector('[role=combobox]');
+  const list = dialog.querySelector('[role=listbox]');
+  function expand(open) {
+    list.hidden = !open;
+    combo.setAttribute('aria-expanded', String(open));
+  }
+  combo.onclick = () => expand(list.hidden);
+  for (const option of list.children) {
+    option.onclick = () => {
+      combo.textContent = option.textContent;
+      expand(false);
+      mark('format:' + combo.textContent);
+    };
+  }
+  dialog.querySelector('#confirm').onclick = () => {
+    mark('confirm');
+    if (flags.has('no-download') || price || combo.textContent !== 'GLB') return;
+    const blob = flags.has('malformed') ? new Blob(['bad GLB']) : triangle();
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = '00000000-0000-4000-8000-000000000888.glb';
+    link.click();
+    mark('download');
+    setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+  };
+  document.onkeydown = event => {
+    if (event.key !== 'Escape') return;
+    if (!list.hidden) return expand(false);
+    dialog.remove();
+    document.onkeydown = null;
+    mark('close');
+  };
+}
+
+// A GLB 2.0 with one non-indexed triangle. Chunks are four-byte aligned.
+function triangle() {
+  const vertices = new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]);
+  const json = JSON.stringify({
+    asset: {version: '2.0'}, scene: 0, scenes: [{nodes: [0]}], nodes: [{mesh: 0}],
+    meshes: [{primitives: [{attributes: {POSITION: 0}}]}],
+    accessors: [{bufferView: 0, componentType: 5126, count: 3, type: 'VEC3',
+                 min: [0, 0, 0], max: [1, 1, 0]}],
+    bufferViews: [{buffer: 0, byteLength: vertices.byteLength, target: 34962}],
+    buffers: [{byteLength: vertices.byteLength}]
+  });
+  const bytes = new TextEncoder().encode(json.padEnd(Math.ceil(json.length / 4) * 4));
+  const size = 12 + 8 + bytes.length + 8 + vertices.byteLength;
+  const header = new Uint32Array([0x46546c67, 2, size, bytes.length, 0x4e4f534a]);
+  const binary = new Uint32Array([vertices.byteLength, 0x004e4942]);
+  return new Blob([header, bytes, binary, vertices], {type: 'model/gltf-binary'});
+}
+
+if (flags.has('expired')) {
+  document.body.innerHTML = `<button>${t('登录', 'Log in')}</button>`;
+} else if (flags.has('hydrate')) {
+  document.body.innerHTML = '<button>Log in</button>';
+  setTimeout(workspace, 600);
+} else {
+  workspace();
+}
+</script>
+</body>
+</html>
