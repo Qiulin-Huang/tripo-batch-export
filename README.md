@@ -1,10 +1,12 @@
-# Tripo Batch Export
+# Tripo Batch Export · Tripo3D batch downloader for Windows
 
-[简体中文](README.zh-CN.md)
+[Download for Windows x64](https://github.com/Qiulin-Huang/tripo-batch-export/releases/latest) · [Website](https://qiulin-huang.github.io/tripo-batch-export/) · [Export guide](https://qiulin-huang.github.io/tripo-batch-export/guide/) · [简体中文](README.zh-CN.md)
 
-Download your own models from Tripo Studio with their original workspace names. Pick models by thumbnail, search by name, and resume a batch without overwriting existing files.
+**Batch download your own GLB models from Tripo Studio and keep the original filenames.** Tripo Batch Export is an open-source desktop app. Search your workspace by name, select models by thumbnail and resume an interrupted export without overwriting files. No Tripo API key is required.
 
-This independent, community-built desktop tool automates the visible Studio export dialog. It is not affiliated with Tripo.
+**[Tripo 模型批量下载](https://qiulin-huang.github.io/tripo-batch-export/zh/)** · 从 Tripo3D 工作台批量导出 GLB，保留中文名称和编号，生成离线缩略图目录。[中文使用指南](https://qiulin-huang.github.io/tripo-batch-export/zh/guide/)
+
+This independent community project automates the visible Studio export dialog. It is not affiliated with Tripo. Your plan and export permissions still apply.
 
 ![Desktop app processing an example selection of eight models](docs/desktop-en.png)
 
@@ -39,6 +41,14 @@ The portable app includes its own Python runtime and Playwright driver. It requi
 The exporter reads the names in **Workspace → Assets → My assets**. It checks the current model ID, the file name shown in the export dialog and the GLB format. The download event is matched to that tab. It never assigns names by timestamp, file order or the conversion ID inside the GLB.
 
 Only a matching source ID and a structurally valid file with a matching checksum are skipped. If you edited a model in Studio without changing its ID, choose a fresh folder to export the new revision. Back up the manifest with the models. Without it, previous files are preserved and a new download may receive a suffix.
+
+## Frequently asked questions
+
+**How do I download all matching models from Tripo Studio?** After scanning, clear any unwanted selections, filter the list and use **Select visible**. Review the count before exporting. To include every scanned model, clear the search and select **All models** first.
+
+**Can it recover the original names of older downloads?** A standalone GLB does not reliably identify its workspace title. For older files with random names, export the originals again to a new folder. [How name matching and duplicates work](https://qiulin-huang.github.io/tripo-batch-export/guide/#names).
+
+**Can I restart a failed batch?** Keep `tripo-manifest.json` next to the downloads, then select the same models and folder. The app skips verified files and starts incomplete files from the beginning. [Troubleshoot a batch](https://qiulin-huang.github.io/tripo-batch-export/guide/#resume).
 
 ## Scope, privacy and limits
 

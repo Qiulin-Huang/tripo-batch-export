@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tripo 模型批量下载工具，导出 GLB 保留中文原名 | Tripo Batch Export</title>
+  <meta name="description" content="使用开源工具 Tripo Batch Export，从 Tripo3D 工作台批量下载 GLB 模型，保留中文名称和编号。支持缩略图筛选、中断后继续导出和离线索引，无需 API Key。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://qiulin-huang.github.io/tripo-batch-export/zh/">
+  <link rel="alternate" hreflang="en" href="https://qiulin-huang.github.io/tripo-batch-export/">
+  <link rel="alternate" hreflang="zh-CN" href="https://qiulin-huang.github.io/tripo-batch-export/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://qiulin-huang.github.io/tripo-batch-export/">
+  <link rel="sitemap" type="application/xml" href="https://qiulin-huang.github.io/tripo-batch-export/sitemap.xml">
+  <link rel="icon" type="image/svg+xml" href="../mark.svg">
+  <link rel="stylesheet" href="../site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tripo Batch Export">
+  <meta property="og:url" content="https://qiulin-huang.github.io/tripo-batch-export/zh/">
+  <meta property="og:title" content="Tripo 模型批量下载工具，导出 GLB 保留中文原名 | Tripo Batch Export">
+  <meta property="og:description" content="使用开源工具 Tripo Batch Export，从 Tripo3D 工作台批量下载 GLB 模型，保留中文名称和编号。支持缩略图筛选、中断后继续导出和离线索引，无需 API Key。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://qiulin-huang.github.io/tripo-batch-export/preview-zh.png">
+  <meta property="og:image:alt" content="Tripo 批量导出把工作台模型「02 · 风帆」保存为「02 · 风帆.glb」。">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "url": "https://qiulin-huang.github.io/tripo-batch-export/zh/",
+    "name": "Tripo 模型批量下载工具，导出 GLB 保留中文原名 | Tripo Batch Export",
+    "mainEntity": {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://qiulin-huang.github.io/tripo-batch-export/#software",
+      "name": "Tripo Batch Export",
+      "alternateName": "Tripo 批量导出",
+      "url": "https://github.com/Qiulin-Huang/tripo-batch-export",
+      "codeRepository": "https://github.com/Qiulin-Huang/tripo-batch-export",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.10+",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Person",
+        "name": "Qiulin-Huang",
+        "url": "https://github.com/Qiulin-Huang"
+      }
+    },
+    "inLanguage": "zh-CN",
+    "description": "使用开源工具 Tripo Batch Export，从 Tripo3D 工作台批量下载 GLB 模型，保留中文名称和编号。支持缩略图筛选、中断后继续导出和离线索引，无需 API Key。",
+    "image": "https://qiulin-huang.github.io/tripo-batch-export/desktop-zh.png",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Tripo Batch Export",
+      "url": "https://qiulin-huang.github.io/tripo-batch-export/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <nav class="wrap nav" aria-label="网站导航">
+      <a class="brand" href="./"><img src="../mark.svg" width="30" height="30" alt="">Tripo Batch Export</a>
+      <a class="wide" href="#start">如何使用</a>
+      <a class="guide" href="guide/">使用指南</a>
+      <a class="wide" href="#faq">常见问题</a>
+      <a class="locale" lang="en" hreflang="en" href="../"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</a>
+      <a class="git" href="https://github.com/Qiulin-Huang/tripo-batch-export">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M7 6h11v11"/></svg></a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="kicker"><span class="dot"></span> Tripo Batch Export <span class="v">v1.0.1</span></p>
+        <h1 id="title">批量下载 Tripo 模型<br><span>保留中文原名</span></h1>
+        <p class="intro">用 Tripo Batch Export 看缩略图、选模型，把 Tripo Studio 的资产批量导出为 GLB。文件名沿用工作台里的名称和编号，另附一份可离线查看的图文目录。</p>
+        <div class="buttons">
+          <a class="button primary" href="https://github.com/Qiulin-Huang/tripo-batch-export/releases/download/v1.0.1/TripoBatchExport-v1.0.1-windows-x64.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 Windows 版</a>
+          <a class="button outline" href="https://github.com/Qiulin-Huang/tripo-batch-export">查看 GitHub 源码<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M7 6h11v11"/></svg></a>
+        </div>
+        <p class="fine">Windows x64 免安装压缩包，未签名。需安装 Edge 或 Chrome。 <a href="https://github.com/Qiulin-Huang/tripo-batch-export/releases/latest">版本与校验文件</a></p>
+        <a class="small-guide" href="guide/">阅读完整操作指南 →</a>
+      </div>
+      <figure class="demo">
+        <div class="plate"><span>命名示例</span><span>GLB 2.0</span></div>
+        <img src="../sailboat.svg" width="500" height="325" alt="一艘蓝色低多边形帆船，演示模型名称如何变成本地文件名">
+        <figcaption>
+          <span><small>工作台名称</small>02 · 风帆</span>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>
+          <span><small>本地文件</small><b>02 · 风帆.glb</b></span>
+        </figcaption>
+      </figure>
+    </section>
+    <div class="proof">
+      <div>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h10l6 6v10H4z M13 4v7h7 M8 15h7"/></svg>
+        <h2>保留中文名和编号</h2>
+        <p>工作台名称直接用于文件名。遇到重名时自动追加 <code> (2)</code> 等后缀，保留已有文件。</p>
+      </div>
+      <div>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 3 8M3 5v6h6m0 1 2 2 4-5"/></svg>
+        <h2>中断后继续下载</h2>
+        <p>再次选择同一目录。只有模型编号、GLB 文件结构和 SHA-256 校验都通过时，程序才会跳过已完成的文件。</p>
+      </div>
+      <div>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 17 5-5 4 4 4-5 5 5"/><circle cx="9" cy="9" r="1"/></svg>
+        <h2>离线查看整批模型</h2>
+        <p>用浏览器打开本地 HTML 目录，查看可用的缩略图和导出结果。还可以用自己的程序读取 JSON 清单。</p>
+      </div>
+    </div>
+    <section class="walk" id="start">
+      <div>
+        <p class="kicker">从工作台到本地目录</p>
+        <h2>怎样批量导出 GLB？</h2>
+        <ol>
+          <li><h3>登录模型所在站点</h3><p>完整解压，双击 <code>启动中文版.cmd</code>。选择站点，点<strong>打开浏览器</strong>，在 Tripo 网页中登录。</p></li>
+          <li><h3>按名称或缩略图选择</h3><p>点<strong>扫描工作区</strong>。按 Ctrl+F 搜索名称，对照缩略图勾选。第一次建议先试两个模型。</p></li>
+          <li><h3>保存到同一个文件夹</h3><p>选择保存目录，点<strong>导出所选</strong>，保持浏览器打开。完成后点<strong>打开目录</strong>查看模型和清单。</p></li>
+        </ol>
+        <a class="text-link" href="guide/">阅读完整操作指南<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <figure class="preview">
+        <a href="../desktop-zh.png"><img loading="lazy" src="../desktop-zh.png" width="1314" height="886" alt="Tripo 批量导出 Windows 中文界面，显示扫描到的模型、已勾选条目和 GLB 下载进度"></a>
+        <figcaption>Windows 桌面程序实图，模型为演示数据。点击查看大图。</figcaption>
+      </figure>
+    </section>
+    <section class="qa" id="faq">
+      <div>
+        <p class="kicker">常见问题</p>
+        <h2>下载前常见问题</h2>
+      </div>
+      <dl>
+        <dt>需要申请 Tripo API Key 吗？</dt>
+        <dd>不需要。程序在独立的浏览器配置中操作网页上可见的导出窗口。你直接在 Tripo 网站登录，无需向工具提供密码或复制 Cookie。</dd>
+        <dt>这个工具免费吗？</dt>
+        <dd>工具本身免费，源码按 MIT 协议开放。请只导出自己有权下载的模型。Tripo 套餐、额度和权限仍然生效。遇到可识别的收费或升级提示时，程序会停止。</dd>
+        <dt>之前下载的 GLB 都是乱码或随机编号，能找回原名吗？</dt>
+        <dd>旧文件里不一定有工作台原名。只要原模型还在工作台，可以用这个工具重新导出到新目录，得到带名称的副本。</dd>
+        <dt>支持哪些站点和格式？</dt>
+        <dd>目前支持自包含的 GLB 2.0 模型。中国大陆站已在 Windows x64 的 Edge 上实测。国际站目前只做了模拟测试。暂不支持 FBX 或 OBJ。</dd>
+      </dl>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap end">
+      <div>
+        <strong>Tripo Batch Export</strong>
+        <p>独立开源项目，作者 <a href="https://github.com/Qiulin-Huang">Qiulin-Huang</a>。<br>与 Tripo 官方无关联，模型权利归各自权利人。</p>
+      </div>
+      <div class="utility">
+        <a href="https://github.com/Qiulin-Huang/tripo-batch-export">查看源码</a>
+        <a href="https://github.com/Qiulin-Huang/tripo-batch-export/blob/main/LICENSE">MIT 许可</a>
+        <a href="https://github.com/Qiulin-Huang/tripo-batch-export/issues">反馈问题</a>
+        <a href="../llms.txt" lang="zh-CN">纯文本索引</a>
+        <a href="../sitemap.xml">网站地图</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,10 +1,10 @@
-# Tripo 批量导出
+# Tripo 批量导出 · 保留原名的 Tripo3D 模型批量下载工具
 
-[English](README.md)
+[下载 Windows x64 版](https://github.com/Qiulin-Huang/tripo-batch-export/releases/latest) · [中文主页](https://qiulin-huang.github.io/tripo-batch-export/zh/) · [使用指南](https://qiulin-huang.github.io/tripo-batch-export/zh/guide/) · [English](README.md)
 
-从 Tripo Studio 批量导出自己的 GLB 模型，保留工作台里显示的名称。可以按名称筛选、查看缩略图、分批导出和继续未完成的批次。
+**Tripo Batch Export 能把你在 Tripo Studio 里的模型批量下载为 GLB，保留工作台中的中文原名和编号。** 可以按名称筛选、看缩略图勾选模型，导出中断后接着下载剩余文件，无需 Tripo API Key。
 
-这是社区独立开发的工具，与 Tripo 官方无关联。
+这是一款独立开源的桌面工具，与 Tripo 官方无关联。导出仍受账号套餐、额度和模型权限限制。
 
 ![批量导出时的中文界面](docs/desktop-zh.png)
 
@@ -39,6 +39,14 @@
 程序从「工作台 → 资产 → 我的资产」读取名称，分别核对详情页模型编号、导出框文件名和 GLB 格式，并接收这个标签页的下载。模型在工作台里的编号和导出后 GLB 内部的编号可能不同。程序不会根据下载时间和完成顺序猜测名称。
 
 只有源编号匹配、本地文件结构正常且校验值一致时才跳过。如果你在 Studio 修改了模型但源编号没有变，请换一个目录导出新版本。请把清单和模型放在一起备份。缺少清单时程序会保留旧文件，可能再次下载并追加重名后缀。
+
+## 常见问题
+
+**怎样一次下载 Tripo 工作台的全部模型？** 扫描结束后清空搜索，筛选「全部模型」，点「全选当前结果」，核对数量后导出。只能导出已扫描到且你有权导出的模型。
+
+**Tripo 导出的 GLB 变成一串随机文件名，能找回原名吗？** 旧文件本身不一定包含工作台原名。如果模型还在工作台，建议重新导出到新目录。[查看原名匹配和同名处理示例](https://qiulin-huang.github.io/tripo-batch-export/zh/guide/#names)。
+
+**批量下载中断后会从头开始吗？** 将 `tripo-manifest.json` 与模型放在一起，重新选择同一批模型和目录。已通过校验的文件会跳过，未完成的单个文件会从头下载。[查看中断恢复方法](https://qiulin-huang.github.io/tripo-batch-export/zh/guide/#resume)。
 
 ## 隐私和限制
 

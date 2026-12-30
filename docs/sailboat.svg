@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 325" fill="none">
+  <!-- A low-poly sailboat drawn for the filename example. -->
+  <defs>
+    <linearGradient id="sea" x2="0.9" y2="1">
+      <stop stop-color="#b3ebff"/><stop offset="1" stop-color="#bbd0ff"/>
+    </linearGradient>
+    <pattern id="grid" width="50" height="24" patternUnits="userSpaceOnUse">
+      <path d="m0 0 50 24m0-24L0 24" stroke="#8ea8d5" opacity=".27" stroke-width=".8"/>
+    </pattern>
+    <radialGradient id="fade"><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+    <mask id="haze"><ellipse cx="250" cy="246" rx="246" ry="81" fill="url(#fade)"/></mask>
+  </defs>
+  <path d="M0 159H500V325H0Z" fill="url(#grid)" mask="url(#haze)"/>
+  <path d="M88 218 222 162 429 232 260 306Z" fill="url(#sea)" opacity=".58"/>
+  <path d="M84 215 260 299 430 223 274 155Z" stroke="#fff" stroke-width="2"/>
+  <g stroke="#679bdb" opacity=".72" stroke-linecap="round">
+    <path d="m66 221 53 25m-10 1 46 22m5-3 30 14m-36-4 11 5m247-34 35-16m-20 16 12-5m-95 30 36-16m-42 26 26-12"/>
+    <path d="m65 216 32 15m58 27 45 21m201-32 24-11m-84 32 24-12" stroke="#fff" stroke-width="3"/>
+  </g>
+  <path d="M138 230 271 284 373 245 293 214Z" fill="#3676ce" opacity=".23"/>
+  <!-- Deck, keel and facets -->
+  <path d="M105 199 215 176 392 210 272 251Z" fill="#fff"/>
+  <path d="M123 200 214 183 363 210 268 239Z" fill="#79acfa"/>
+  <path d="M123 200 214 183 203 217Z" fill="#437ef2"/>
+  <path d="M214 183 280 213 363 210Z" fill="#b5c9fa"/>
+  <path d="M105 199 272 248 392 210 340 257 271 276 146 235Z" fill="#16399b"/>
+  <path d="M105 199 272 248 271 276 146 235Z" fill="#2458d4"/>
+  <path d="M105 199 216 231 146 235Z" fill="#4a8aff"/>
+  <path d="M216 231 271 276 146 235Z" fill="#326ce8"/>
+  <path d="M272 248 392 210 340 257Z" fill="#102964"/>
+  <path d="M124 209 272 254 378 220" stroke="#c0f5ff" stroke-width="3"/>
+  <!-- Main mast, pennant and two curved, faceted sails -->
+  <path d="M239 225V21h5v204Z" fill="#163979"/>
+  <path d="M239 24 180 34 207 42 189 54 239 45Z" fill="#ff774a"/>
+  <path d="M239 24 207 42 239 45Z" fill="#ef5332"/>
+  <path d="M232 45 185 79 141 125 110 174 221 199Z" fill="#244dd0"/>
+  <path d="M232 45 185 79 208 102Z" fill="#7bcdfb"/>
+  <path d="M232 45 208 102 228 118Z" fill="#408afc"/>
+  <path d="M185 79 141 125 208 102Z" fill="#57a6ff"/>
+  <path d="M141 125 110 174 177 144Z" fill="#3b89fa"/>
+  <path d="M141 125 177 144 208 102Z" fill="#366fed"/>
+  <path d="M177 144 221 199 228 118 208 102Z" fill="#194cb8"/>
+  <path d="M110 174 177 144 221 199Z" fill="#255ee1"/>
+  <path d="M251 42 305 86 346 136 380 191 316 184 253 208 273 144 271 96Z" fill="#19b8d9"/>
+  <path d="M251 42 305 86 271 96Z" fill="#c6fffb"/>
+  <path d="M271 96 305 86 314 135Z" fill="#81f0ec"/>
+  <path d="M305 86 346 136 314 135Z" fill="#55e0e2"/>
+  <path d="M271 96 314 135 273 144Z" fill="#52d7e6"/>
+  <path d="M273 144 314 135 253 208Z" fill="#37cddb"/>
+  <path d="M314 135 346 136 380 191Z" fill="#38c3d8"/>
+  <path d="M314 135 316 184 253 208Z" fill="#1498c1"/>
+  <path d="M314 135 380 191 316 184Z" fill="#19b2cf"/>
+  <path d="M110 174 221 199M253 208 316 184 380 191" stroke="#173c80" stroke-width="3.4" stroke-linejoin="round"/>
+  <g fill="#5594e0">
+    <path d="M93 77h7v-7h2v7h7v2h-7v7h-2v-7h-7zm281 21h5v-5h2v5h5v2h-5v5h-2v-5h-5zm-12-51h4v-4h2v4h4v2h-4v4h-2v-4h-4z"/>
+  </g>
+</svg>

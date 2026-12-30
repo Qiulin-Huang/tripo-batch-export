@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to batch download Tripo models and keep GLB filenames | Export guide</title>
+  <meta name="description" content="Learn how to select Tripo Studio assets, keep Chinese names, handle duplicates, resume a failed GLB export and check the output files on Windows.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://qiulin-huang.github.io/tripo-batch-export/guide/">
+  <link rel="alternate" hreflang="en" href="https://qiulin-huang.github.io/tripo-batch-export/guide/">
+  <link rel="alternate" hreflang="zh-CN" href="https://qiulin-huang.github.io/tripo-batch-export/zh/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://qiulin-huang.github.io/tripo-batch-export/guide/">
+  <link rel="sitemap" type="application/xml" href="https://qiulin-huang.github.io/tripo-batch-export/sitemap.xml">
+  <link rel="icon" type="image/svg+xml" href="../mark.svg">
+  <link rel="stylesheet" href="../site.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tripo Batch Export">
+  <meta property="og:url" content="https://qiulin-huang.github.io/tripo-batch-export/guide/">
+  <meta property="og:title" content="How to batch download Tripo models and keep GLB filenames | Export guide">
+  <meta property="og:description" content="Learn how to select Tripo Studio assets, keep Chinese names, handle duplicates, resume a failed GLB export and check the output files on Windows.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:image" content="https://qiulin-huang.github.io/tripo-batch-export/desktop-en.png">
+  <meta property="og:image:alt" content="Tripo Batch Export on Windows showing the scanned models, selected rows and progress of a GLB batch download">
+  <meta property="og:image:width" content="1314">
+  <meta property="og:image:height" content="886">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "url": "https://qiulin-huang.github.io/tripo-batch-export/guide/",
+    "name": "How to batch download Tripo models and keep GLB filenames | Export guide",
+    "headline": "How to batch download Tripo Studio GLBs with original filenames",
+    "author": {
+      "@type": "Person",
+      "name": "Qiulin-Huang",
+      "url": "https://github.com/Qiulin-Huang"
+    },
+    "about": {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://qiulin-huang.github.io/tripo-batch-export/#software",
+      "name": "Tripo Batch Export",
+      "alternateName": "Tripo 批量导出",
+      "url": "https://github.com/Qiulin-Huang/tripo-batch-export",
+      "codeRepository": "https://github.com/Qiulin-Huang/tripo-batch-export",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.10+",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Person",
+        "name": "Qiulin-Huang",
+        "url": "https://github.com/Qiulin-Huang"
+      }
+    },
+    "inLanguage": "en",
+    "description": "Learn how to select Tripo Studio assets, keep Chinese names, handle duplicates, resume a failed GLB export and check the output files on Windows.",
+    "image": "https://qiulin-huang.github.io/tripo-batch-export/desktop-en.png",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Tripo Batch Export",
+      "url": "https://qiulin-huang.github.io/tripo-batch-export/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap nav" aria-label="Site navigation">
+      <a class="brand" href="../"><img src="../mark.svg" width="30" height="30" alt="">Tripo Batch Export</a>
+      <a class="wide" href="../#start">How it works</a>
+      <a class="guide" href="./" aria-current="page">Export guide</a>
+      <a class="wide" href="../#faq">FAQ</a>
+      <a class="locale" lang="zh-CN" hreflang="zh-CN" href="../zh/guide/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>简体中文</a>
+      <a class="git" href="https://github.com/Qiulin-Huang/tripo-batch-export">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M7 6h11v11"/></svg></a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <div class="lead">
+      <nav class="crumbs" aria-label="Site navigation"><a href="../">Overview</a> / Export guide</nav>
+      <h1>How to batch download Tripo Studio GLBs with original filenames</h1>
+      <p class="intro">Try two models in an empty folder first. When you have checked their names, you can use the same folder for the rest of the workspace.</p>
+    </div>
+    <div class="reading">
+      <nav class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <a href="#start">Set up the Windows app</a>
+        <a href="#select">Select two models or the whole workspace</a>
+        <a href="#names">How original filenames and duplicates work</a>
+        <a href="#resume">Resume an interrupted export</a>
+        <a href="#trouble">What to check when a batch stalls</a>
+      </nav>
+      <article>
+        <section id="start">
+          <h2><span>01</span> Set up the Windows app</h2>
+          <p>Download the Windows x64 ZIP from <a href="https://github.com/Qiulin-Huang/tripo-batch-export/releases/latest">GitHub Releases</a>. Pick the app ZIP under Assets, separate from the source code archives. The build is unsigned. If you want to verify the download, compare the result of this PowerShell command in your download folder with the matching <code>.zip.sha256</code> file.</p>
+          <pre><code>Get-FileHash .\TripoBatchExport-*-windows-x64.zip -Algorithm SHA256 | Format-List</code></pre>
+          <p>Extract the entire ZIP. Leave <code>TripoBatchExport.exe</code> beside <code>_internal</code>. Run the executable, choose the site where your models live and click <strong>Open browser</strong>. The portable build includes Python. Install Edge or Chrome if you do not have one.</p>
+          <p>Sign in on <a href="https://studio.tripo3d.com/workspace/generate">Mainland China Studio</a> or <a href="https://studio.tripo3d.ai/workspace/generate">Global Studio</a> in the window the app opens. The browser profile is separate from your everyday one. You may need to sign in again.</p>
+        </section>
+        <section id="select">
+          <h2><span>02</span> Select two models or the whole workspace</h2>
+          <ol>
+          <li>Open your own assets in the generation workspace. Click <strong>Scan workspace</strong> in the desktop app. Let it scroll until it finishes.</li>
+          <li>Click two rows, choose an empty destination and click <strong>Export selected</strong>. Leave the dedicated browser alone until the run finishes. Each model opens in a separate tab.</li>
+          <li>Use <strong>Open folder</strong> to check the two GLB filenames. The default folder is <code>Downloads/Tripo</code> under your user directory.</li>
+          </ol>
+          <p>For all scanned assets, clear the search, choose <strong>All models</strong> and click <strong>Select visible</strong>. This includes matches below the fold. To export just a subset, clear unwanted selections before filtering with Ctrl+F. Shift-click selects a range. Filters preserve previous selections, so check the hidden count before confirming.</p>
+        </section>
+        <section id="names">
+          <h2><span>03</span> How original filenames and duplicates work</h2>
+          <p>The source is the title on your Studio asset card. The exporter checks the model ID and the filename shown in the export dialog, then associates the download with that tab. The conversion ID inside a GLB can differ from the workspace ID.</p>
+          <table>
+            <caption>Model naming examples</caption>
+            <thead><tr><th scope="col">Studio title</th><th scope="col">Saved GLB</th></tr></thead>
+            <tbody>
+              <tr><td>02 · Sailboat</td><td><code>02 · Sailboat.glb</code></td></tr>
+              <tr><td>01/圆灯</td><td><code>01_圆灯.glb</code></td></tr>
+              <tr><td>01:圆灯</td><td><code>01_圆灯 (2).glb</code></td></tr>
+            </tbody>
+          </table>
+          <p>Windows cannot use <code>/</code> or <code>:</code> in a filename. Both lamp titles therefore give the same base name and the second receives a suffix. The manifest keeps both original titles. Very long names may also be shortened for the filesystem.</p>
+          <p><strong>Already have a folder of randomly named GLBs?</strong> The tool cannot reliably reconstruct titles from those files. If the originals are still in Studio, choose a new folder and export them again.</p>
+        </section>
+        <section id="resume">
+          <h2><span>04</span> Resume an interrupted export</h2>
+          <p><strong>Stop</strong> ends the local run. A job already submitted to Studio may still finish there. Reopen the app, scan again, select the same models and use the same output folder.</p>
+          <ul>
+          <li>Keep <code>tripo-manifest.json</code> with the GLBs. It maps each Studio ID to its original title, local filename, size, triangle count and SHA-256.</li>
+          <li>The exporter skips a complete file only when its source ID, structure and checksum match. A partial download starts over. If you lose the manifest, existing files are preserved and downloads may get new suffixes.</li>
+          <li>Open <code>Tripo-*.html</code> in a browser to review filenames, available thumbnails and results offline. Leave the small <code>.tripo.lock</code> file in place.</li>
+          </ul>
+          <p class="note"><strong>Edited a model in Studio?</strong> If its ID stayed the same, export the revision into a new folder. Reusing the old folder may skip the unchanged local copy.</p>
+        </section>
+        <section id="trouble">
+          <h2><span>05</span> What to check when a batch stalls</h2>
+          <dl>
+          <dt>Missing models or thumbnails</dt>
+          <dd>Check the selected region, signed-in account and generation workspace. Slow pages may stop yielding older assets. Wait for the page to settle and scan again. You can select a model by name even if its thumbnail is missing.</dd>
+          <dt>Repeated export errors</dt>
+          <dd>Check for a login prompt, a changed model title, an unsupported format or low disk space. Submitted exports are never automatically repeated. After three consecutive errors the batch stops. Resolve the cause and review the <strong>Failed</strong> filter before trying again.</dd>
+          <dt>A charge or upgrade prompt appeared</dt>
+          <dd>Review your Studio plan directly. The app stops for recognized charge prompts. It cannot grant export rights or provide credits.</dd>
+          </dl>
+          <p>Still stuck? <a href="https://github.com/Qiulin-Huang/tripo-batch-export/issues">Report the problem on GitHub</a> with your browser version, site region, interface language and steps to reproduce it. Redact names, IDs and links. Do not share your profile, cookies or manifest.</p>
+        </section>
+        <div class="buttons">
+          <a class="button primary" href="https://github.com/Qiulin-Huang/tripo-batch-export/releases/download/v1.0.1/TripoBatchExport-v1.0.1-windows-x64.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Get the Windows app</a>
+          <a class="text-link" href="https://github.com/Qiulin-Huang/tripo-batch-export#run-from-source">Read the source instructions<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M7 6h11v11"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap end">
+      <div>
+        <strong>Tripo Batch Export</strong>
+        <p>Independent community project by <a href="https://github.com/Qiulin-Huang">Qiulin-Huang</a>.<br>Unaffiliated with Tripo. Model rights stay with their owners.</p>
+      </div>
+      <div class="utility">
+        <a href="https://github.com/Qiulin-Huang/tripo-batch-export">Source code</a>
+        <a href="https://github.com/Qiulin-Huang/tripo-batch-export/blob/main/LICENSE">MIT license</a>
+        <a href="https://github.com/Qiulin-Huang/tripo-batch-export/issues">Report an issue</a>
+        <a href="../llms.txt" lang="en">Text index</a>
+        <a href="../sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

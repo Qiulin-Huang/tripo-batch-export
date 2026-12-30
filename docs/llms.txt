@@ -1,0 +1,24 @@
+# Tripo Batch Export
+
+> Independent, MIT-licensed desktop app to batch download your own Tripo Studio models as GLB 2.0 files with their workspace names. Tripo 批量导出是一款保留工作台原名和编号的 Tripo3D 模型批量下载工具。
+
+## Product and documentation
+
+- [Project website](https://qiulin-huang.github.io/tripo-batch-export/): features, screenshots, requirements and limits.
+- [中文主页](https://qiulin-huang.github.io/tripo-batch-export/zh/): 下载入口、操作截图和支持范围。
+- [Windows export guide](https://qiulin-huang.github.io/tripo-batch-export/guide/): selection, duplicate filenames, resuming batches and troubleshooting.
+- [中文使用指南](https://qiulin-huang.github.io/tripo-batch-export/zh/guide/): 全选导出、保留中文名、重名处理、下载中断和扫描不全。
+- [GitHub repository](https://github.com/Qiulin-Huang/tripo-batch-export): Python source, tests, MIT license and issue tracker.
+- [Windows downloads and SHA-256 checksums](https://github.com/Qiulin-Huang/tripo-batch-export/releases/latest): portable x64 ZIP.
+
+## Scope
+
+- The app uses a visible browser and the user's normal Studio export permissions. The user signs in directly on Tripo. No Tripo API key is required. Studio credits and plan restrictions apply.
+- Windows x64 with Edge on the Mainland China site was tested live. The Global site has only been tested with simulated pages.
+- Existing GLBs are skipped when their Studio ID, file structure and SHA-256 pass local checks. An incomplete file restarts. The tool cannot recover original names from arbitrary old GLBs.
+
+## Optional
+
+- [English README](https://raw.githubusercontent.com/Qiulin-Huang/tripo-batch-export/main/README.md): installation from source and testing.
+- [中文说明](https://raw.githubusercontent.com/Qiulin-Huang/tripo-batch-export/main/README.zh-CN.md): 源码运行、文件目录和隐私说明。
+- [Filename and validation tests](https://github.com/Qiulin-Huang/tripo-batch-export/blob/main/tests/test_library.py): executable examples using synthetic assets.

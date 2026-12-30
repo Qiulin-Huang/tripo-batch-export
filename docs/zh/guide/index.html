@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tripo 批量下载教程，保留 GLB 原名、处理重名与下载中断 | Tripo Batch Export</title>
+  <meta name="description" content="用 Windows 版 Tripo Batch Export 从 Tripo Studio 批量导出 GLB。分步说明如何全选模型、保留中文原名、在下载中断后继续导出，以及如何处理重名和扫描不全的问题。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://qiulin-huang.github.io/tripo-batch-export/zh/guide/">
+  <link rel="alternate" hreflang="en" href="https://qiulin-huang.github.io/tripo-batch-export/guide/">
+  <link rel="alternate" hreflang="zh-CN" href="https://qiulin-huang.github.io/tripo-batch-export/zh/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://qiulin-huang.github.io/tripo-batch-export/guide/">
+  <link rel="sitemap" type="application/xml" href="https://qiulin-huang.github.io/tripo-batch-export/sitemap.xml">
+  <link rel="icon" type="image/svg+xml" href="../../mark.svg">
+  <link rel="stylesheet" href="../../site.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Tripo Batch Export">
+  <meta property="og:url" content="https://qiulin-huang.github.io/tripo-batch-export/zh/guide/">
+  <meta property="og:title" content="Tripo 批量下载教程，保留 GLB 原名、处理重名与下载中断 | Tripo Batch Export">
+  <meta property="og:description" content="用 Windows 版 Tripo Batch Export 从 Tripo Studio 批量导出 GLB。分步说明如何全选模型、保留中文原名、在下载中断后继续导出，以及如何处理重名和扫描不全的问题。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://qiulin-huang.github.io/tripo-batch-export/desktop-zh.png">
+  <meta property="og:image:alt" content="Tripo 批量导出 Windows 中文界面，显示扫描到的模型、已勾选条目和 GLB 下载进度">
+  <meta property="og:image:width" content="1314">
+  <meta property="og:image:height" content="886">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "url": "https://qiulin-huang.github.io/tripo-batch-export/zh/guide/",
+    "name": "Tripo 批量下载教程，保留 GLB 原名、处理重名与下载中断 | Tripo Batch Export",
+    "headline": "如何批量下载 Tripo 模型并保留 GLB 中文文件名",
+    "author": {
+      "@type": "Person",
+      "name": "Qiulin-Huang",
+      "url": "https://github.com/Qiulin-Huang"
+    },
+    "about": {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://qiulin-huang.github.io/tripo-batch-export/#software",
+      "name": "Tripo Batch Export",
+      "alternateName": "Tripo 批量导出",
+      "url": "https://github.com/Qiulin-Huang/tripo-batch-export",
+      "codeRepository": "https://github.com/Qiulin-Huang/tripo-batch-export",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "Python 3.10+",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Person",
+        "name": "Qiulin-Huang",
+        "url": "https://github.com/Qiulin-Huang"
+      }
+    },
+    "inLanguage": "zh-CN",
+    "description": "用 Windows 版 Tripo Batch Export 从 Tripo Studio 批量导出 GLB。分步说明如何全选模型、保留中文原名、在下载中断后继续导出，以及如何处理重名和扫描不全的问题。",
+    "image": "https://qiulin-huang.github.io/tripo-batch-export/desktop-zh.png",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Tripo Batch Export",
+      "url": "https://qiulin-huang.github.io/tripo-batch-export/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <nav class="wrap nav" aria-label="网站导航">
+      <a class="brand" href="../"><img src="../../mark.svg" width="30" height="30" alt="">Tripo Batch Export</a>
+      <a class="wide" href="../#start">如何使用</a>
+      <a class="guide" href="./" aria-current="page">使用指南</a>
+      <a class="wide" href="../#faq">常见问题</a>
+      <a class="locale" lang="en" hreflang="en" href="../../guide/"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>English</a>
+      <a class="git" href="https://github.com/Qiulin-Huang/tripo-batch-export">GitHub <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M7 6h11v11"/></svg></a>
+    </nav>
+  </header>
+  <main class="wrap" id="main">
+    <div class="lead">
+      <nav class="crumbs" aria-label="网站导航"><a href="../">项目主页</a> / 使用指南</nav>
+      <h1>如何批量下载 Tripo 模型并保留 GLB 中文文件名</h1>
+      <p class="intro">建议先把两件模型导出到空文件夹。核对文件名后，再把剩余模型导出到同一目录。</p>
+    </div>
+    <div class="reading">
+      <nav class="toc" aria-label="本页内容">
+        <strong>本页内容</strong>
+        <a href="#start">下载并打开 Windows 版</a>
+        <a href="#select">先试两个模型，再全选或按名称筛选</a>
+        <a href="#names">保留中文原名，遇到重名怎么处理？</a>
+        <a href="#resume">下载中断后怎样继续？</a>
+        <a href="#trouble">扫描不全或导出失败时如何排查？</a>
+      </nav>
+      <article>
+        <section id="start">
+          <h2><span>01</span> 下载并打开 Windows 版</h2>
+          <p>进入 <a href="https://github.com/Qiulin-Huang/tripo-batch-export/releases/latest">GitHub 发布页</a>，在 Assets 下选择名称含 <code>windows-x64</code> 的 ZIP 便携包。另列的 Source code 是源码。程序未做代码签名。如需核对下载文件，在下载目录中打开 PowerShell，运行下面的命令，将输出的哈希值与同版本的 <code>.zip.sha256</code> 文件对照。</p>
+          <pre><code>Get-FileHash .\TripoBatchExport-*-windows-x64.zip -Algorithm SHA256 | Format-List</code></pre>
+          <p>完整解压，保留 <code>TripoBatchExport.exe</code> 旁边的 <code>_internal</code> 文件夹。双击 <code>启动中文版.cmd</code>。便携版已包含 Python，只需电脑上装有 Edge 或 Chrome。</p>
+          <p>根据模型所在工作台选择<a href="https://studio.tripo3d.com/workspace/generate">中国大陆站</a>或<a href="https://studio.tripo3d.ai/workspace/generate">国际站</a>。点<strong>打开浏览器</strong>，在程序打开的 Tripo 网页登录。这个窗口使用独立配置，日常浏览器已经登录的情况下也可能需要再登录一次。</p>
+        </section>
+        <section id="select">
+          <h2><span>02</span> 先试两个模型，再全选或按名称筛选</h2>
+          <ol>
+          <li>在生成工作台打开「资产 → 我的资产」。回到桌面程序，点<strong>扫描工作区</strong>，等待列表滚动结束。</li>
+          <li>勾选两个模型，选择一个空文件夹，点<strong>导出所选</strong>。程序会为每个模型打开独立标签页，导出时请勿操作这个专用浏览器。</li>
+          <li>点<strong>打开目录</strong>，核对两份 GLB 的名称。默认保存位置是用户主目录下的 <code>Downloads/Tripo</code>。</li>
+          </ol>
+          <p>批量下载全部模型时，清空搜索框，选择<strong>全部模型</strong>，再点<strong>全选当前结果</strong>。列表下方已扫描到的模型也会被选中。若只想导出一部分，先取消之前的勾选，再按 Ctrl+F 筛选名称，也可按住 Shift 连选。切换筛选条件不会清空勾选，确认前请检查隐藏的已选数量。</p>
+        </section>
+        <section id="names">
+          <h2><span>03</span> 保留中文原名，遇到重名怎么处理？</h2>
+          <p>程序从工作台的模型卡片读取名称，核对详情页模型编号和导出框内的文件名，再接收对应标签页的下载。GLB 内部的转换编号可能和工作台编号不同，下载完成顺序也不能用来判断名称。</p>
+          <table>
+            <caption>模型命名示例</caption>
+            <thead><tr><th scope="col">工作台名称</th><th scope="col">本地 GLB 文件名</th></tr></thead>
+            <tbody>
+              <tr><td>02 · 风帆</td><td><code>02 · 风帆.glb</code></td></tr>
+              <tr><td>01/圆灯</td><td><code>01_圆灯.glb</code></td></tr>
+              <tr><td>01:圆灯</td><td><code>01_圆灯 (2).glb</code></td></tr>
+            </tbody>
+          </table>
+          <p>Windows 文件名不能含有 <code>/</code> 或 <code>:</code>。示例中两盏灯替换字符后同名，第二个文件就会加上编号。清单仍记录两个模型各自的工作台原名。过长的文件名也可能被截短。</p>
+          <p><strong>已经下载了一批只有随机编号的 GLB 怎么办？</strong> 程序无法单凭这些文件可靠地还原工作台原名。如果原模型还在工作台，选择新目录重新导出即可保留名称。</p>
+        </section>
+        <section id="resume">
+          <h2><span>04</span> 下载中断后怎样继续？</h2>
+          <p>点<strong>停止</strong>会结束本地操作，已提交给 Tripo 的导出仍有可能执行完。重新打开程序并扫描，勾选原来的模型，选择原来的保存目录。</p>
+          <ul>
+          <li>请将 <code>tripo-manifest.json</code> 和 GLB 一起保留。清单记录模型编号、工作台原名、本地文件名、大小、三角面数和 SHA-256。</li>
+          <li>只有源编号匹配、本地文件结构正常且校验值一致的文件才会跳过。未下载完成的单个文件需要重新下载。如果清单丢失，已有文件会保留，新下载的副本可能出现重名后缀。</li>
+          <li>用浏览器打开 <code>Tripo-*.html</code>，可离线查看可用的缩略图、名称和导出结果。请保留小文件 <code>.tripo.lock</code>。</li>
+          </ul>
+          <p class="note"><strong>工作台里的模型更新了怎么办？</strong> 如果模型编号没变，请换一个目录导出新版本。继续使用原目录可能会跳过已经校验的旧文件。</p>
+        </section>
+        <section id="trouble">
+          <h2><span>05</span> 扫描不全或导出失败时如何排查？</h2>
+          <dl>
+          <dt>模型数量比预期少，或看不到部分缩略图</dt>
+          <dd>核对站点、登录账号和生成工作台。网速慢时列表可能提前停止加载，等待网页稳定后再扫描一次。没有缩略图的模型仍可按名称选择。</dd>
+          <dt>连续导出失败</dt>
+          <dd>检查登录状态、模型是否更名、导出格式和剩余磁盘空间。已提交的导出不会自动重复提交。连续失败三次后批次会停止。处理原因后，筛选<strong>失败</strong>项再尝试。</dd>
+          <dt>出现扣费或升级提示</dt>
+          <dd>请在 Tripo 网站确认套餐和额度。遇到可识别的收费提示，工具会停止。它不提供额外积分或导出权限。</dd>
+          </dl>
+          <p>如果仍有问题，可以<a href="https://github.com/Qiulin-Huang/tripo-batch-export/issues">在 GitHub 反馈</a>。请附上浏览器版本、站点、界面语言和复现步骤，遮盖模型名称、编号及私人链接。不要上传登录配置、Cookie 或模型清单。</p>
+        </section>
+        <div class="buttons">
+          <a class="button primary" href="https://github.com/Qiulin-Huang/tripo-batch-export/releases/download/v1.0.1/TripoBatchExport-v1.0.1-windows-x64.zip"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载 Windows 版</a>
+          <a class="text-link" href="https://github.com/Qiulin-Huang/tripo-batch-export/blob/main/README.zh-CN.md">查看源码运行方法<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 18 6M7 6h11v11"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap end">
+      <div>
+        <strong>Tripo Batch Export</strong>
+        <p>独立开源项目，作者 <a href="https://github.com/Qiulin-Huang">Qiulin-Huang</a>。<br>与 Tripo 官方无关联，模型权利归各自权利人。</p>
+      </div>
+      <div class="utility">
+        <a href="https://github.com/Qiulin-Huang/tripo-batch-export">查看源码</a>
+        <a href="https://github.com/Qiulin-Huang/tripo-batch-export/blob/main/LICENSE">MIT 许可</a>
+        <a href="https://github.com/Qiulin-Huang/tripo-batch-export/issues">反馈问题</a>
+        <a href="../../llms.txt" lang="zh-CN">纯文本索引</a>
+        <a href="../../sitemap.xml">网站地图</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

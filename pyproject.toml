@@ -5,7 +5,8 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tripo-batch-export"
 dynamic = ["version"]
-description = "A local desktop exporter that keeps your Tripo Studio model names."
+description = "Batch download GLB models from Tripo Studio with original filenames and a local thumbnail gallery."
+keywords = ["tripo", "tripo3d", "tripo-studio", "batch-export", "batch-download", "glb", "gltf"]
 requires-python = ">=3.10"
 readme = "README.md"
 license = "MIT"
@@ -19,7 +20,11 @@ dependencies = [
 tripo-batch-export = "tripo_batch.desktop:main"
 
 [project.urls]
+Homepage = "https://qiulin-huang.github.io/tripo-batch-export/"
+Documentation = "https://qiulin-huang.github.io/tripo-batch-export/guide/"
 Source = "https://github.com/Qiulin-Huang/tripo-batch-export"
+Issues = "https://github.com/Qiulin-Huang/tripo-batch-export/issues"
+Changelog = "https://github.com/Qiulin-Huang/tripo-batch-export/releases"
 
 [tool.setuptools]
 packages = ["tripo_batch"]
